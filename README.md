@@ -34,3 +34,11 @@ Place the source CSV alongside the script (update `CSV_PATH` in
 ```
 python3 read_bq_results.py
 ```
+
+## check_set_status.sql
+
+Takes the `set_id` column produced above (loaded into
+`compact-sylph-785.manohar.ascend_dmca_reported_set_ids`) and checks each
+reported set against `sets_and_terms.quizzes_latest` (source of truth) and
+`q.set_attributes` (excludes deleted sets) to flag whether it's still
+`ACTIVE`, `DELETED`, or `POSSIBLY DELETED or pre-9/22/2015 or custom MCQ`.
